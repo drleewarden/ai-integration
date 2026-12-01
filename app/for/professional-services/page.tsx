@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BreadcrumbSchema } from "@/app/components/Schema";
 import { ArrowRight, Clock, FileText, MessageSquare, ClipboardList, Workflow, ShieldCheck } from "lucide-react";
 import Nav from "../../components/Nav";
 import Footer from "../../components/Footer";
@@ -8,6 +9,24 @@ export const metadata: Metadata = {
     "AI for Accounting, Legal, Consulting & Construction - Creative Milk",
   description:
     "AI integration for Australian professional services and construction firms. Reclaim 10+ hours a week of billable capacity with a fixed-price 30-Day Pilot.",
+  // Defining openGraph replaces the root layout's, so re-declare the
+  // file-convention share images explicitly.
+  openGraph: {
+    title: "AI for Accounting, Legal, Consulting & Construction | Creative Milk",
+    description:
+      "AI integration for Australian professional services and construction firms, with a fixed-price 30-Day Pilot.",
+    url: "/for/professional-services",
+    siteName: "Creative Milk",
+    type: "website",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI for Accounting, Legal, Consulting & Construction | Creative Milk",
+    description:
+      "AI integration for Australian professional services and construction firms, with a fixed-price 30-Day Pilot.",
+    images: ["/twitter-image"],
+  },
 };
 
 const PAINS = [
@@ -89,6 +108,10 @@ const PROOF_NUMBERS = [
 export default function ProfessionalServicesPage() {
   return (
     <>
+      <BreadcrumbSchema items={[
+        { name: 'Home', url: '/' },
+        { name: 'AI for Professional Services', url: '/for/professional-services' },
+      ]} />
       <Nav />
       <main style={{ background: "var(--off-white)", minHeight: "100vh" }}>
         {/* HERO */}

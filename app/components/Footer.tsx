@@ -118,6 +118,7 @@ export default function Footer() {
               ["Pricing", "/pricing"],
               ["Opportunity cost calculator", "/opportunity-cost"],
               ["For professional services", "/for/professional-services"],
+              ["AI for law firms", "/for/law-firms"],
               ["Contact", "/contact"],
             ].map(([label, href]) => (
               <li key={label} style={{ marginBottom: "0.5rem" }}>

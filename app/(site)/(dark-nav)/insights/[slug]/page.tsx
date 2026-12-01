@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { posts, postBySlug, displayTitle } from "@/lib/insights/posts";
-import { BlogPostingSchema } from "@/app/components/Schema";
+import { BlogPostingSchema, BreadcrumbSchema } from "@/app/components/Schema";
 import PreferredSource from "@/app/components/PreferredSource";
 import Link from "next/link";
 import "./post.css";
@@ -90,6 +90,13 @@ export default async function BlogPost({
         dateModified={post.dateModified}
         category={post.category}
       />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: "/" },
+          { name: "Insights", url: "/insights" },
+          { name: displayTitle(post), url: `/insights/${post.slug}` },
+        ]}
+      />
       <div dangerouslySetInnerHTML={{ __html: body }} />
       <nav
         aria-label="Related Creative Milk pages"
@@ -111,6 +118,8 @@ export default async function BlogPost({
             </>
           )}
           <Link href="/ai-consulting-melbourne">AI consulting in Melbourne</Link>
+          {" · "}
+          <Link href="/ai-automation-melbourne">AI automation in Melbourne</Link>
           {" · "}
           <Link href="/pricing">Published pricing</Link>
           {" · "}
