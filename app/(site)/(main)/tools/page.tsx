@@ -6,7 +6,7 @@ import PublicAuditCard from "@/app/components/PublicAuditCard";
 export const metadata: Metadata = {
   title: "Free Business Audits | Creative Milk",
   description:
-    "Free self-audits for Australian small businesses: find out what slow replies, stale reviews, overdue invoices and slow quotes are costing you — and whether your website is protecting your customers.",
+    "Free self-audits for Australian small businesses: see what slow replies, stale reviews, overdue invoices and slow quotes cost you, and check your website security.",
 };
 
 export default function ToolsPage() {
@@ -34,7 +34,7 @@ export default function ToolsPage() {
           Find out what your business is leaking
         </h1>
         <p style={{ color: "var(--slate-mid)", maxWidth: "52ch" }}>
-          Five quick checks — four put a dollar figure on a leak most small
+          Five quick checks: four put a dollar figure on a leak most small
           businesses never measure, and one scores how well your website
           protects your customers. Free with a members account, no card
           required.
@@ -65,7 +65,7 @@ export default function ToolsPage() {
 
         <p style={{ marginTop: "3rem", color: "var(--slate-mid)" }}>
           Plus guides, prompt packs, templates and more in the free members
-          library — <Link href="/signup">create your account</Link>.
+          library: <Link href="/signup">create your account</Link>.
         </p>
       </div>
     </section>

@@ -4,7 +4,7 @@ import FAQ from "@/app/components/FAQ";
 import { BreadcrumbSchema, LocalServiceSchema } from "@/app/components/Schema";
 
 export const metadata: Metadata = {
-  title: "AI Automation Melbourne | AI Agents for Small Business | Creative Milk",
+  title: "AI Automation Agency Melbourne | AI Agents | Creative Milk",
   description:
     "Melbourne AI automation for small and mid-sized businesses. Custom AI agents, workflow automations and integrations with human approval controls.",
   alternates: { canonical: "/ai-automation-melbourne" },
