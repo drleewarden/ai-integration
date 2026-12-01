@@ -6,8 +6,10 @@
  * without a provider wrapping them or props threaded through the layout.
  * Both read it through useSyncExternalStore.
  *
- * The default follows the visitor's OS setting; an explicit choice overrides
- * it and persists.
+ * The default follows the visitor's OS setting, and is also off on touch-first
+ * devices where the shader is pure main-thread cost (Lighthouse mobile
+ * measured 155 s of blocking time on the homepage). An explicit choice from
+ * the nav toggle overrides it and persists.
  */
 
 const STORAGE_KEY = "cm-animation";
@@ -49,12 +51,20 @@ function prefersReducedMotion(): boolean {
   );
 }
 
+/** Touch-first device: there is no pointer to ripple with and the shader is pure cost. */
+function hasCoarsePointer(): boolean {
+  return (
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(pointer: coarse)").matches
+  );
+}
+
 function resolve(): boolean {
   const stored = readStored();
   if (stored === ON) return true;
   if (stored === OFF) return false;
   // Anything else, including a corrupt value, falls back to the OS default.
-  return !prefersReducedMotion();
+  return !prefersReducedMotion() && !hasCoarsePointer();
 }
 
 export function getAnimationPreference(): boolean {
