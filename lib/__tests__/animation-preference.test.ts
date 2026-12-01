@@ -4,9 +4,11 @@
  * than putting a reset hook in production code for tests to call.
  */
 
-function mockMatchMedia(reduceMotion: boolean) {
+function mockMatchMedia(reduceMotion: boolean, coarsePointer = false) {
   window.matchMedia = ((query: string) => ({
-    matches: reduceMotion && query.includes("reduce"),
+    matches:
+      (reduceMotion && query.includes("reduce")) ||
+      (coarsePointer && query.includes("coarse")),
     media: query,
     addEventListener: () => {},
     removeEventListener: () => {},
@@ -31,6 +33,17 @@ describe("default preference", () => {
   it("is off when the visitor asked for reduced motion", async () => {
     mockMatchMedia(true);
     expect((await loadStore()).getAnimationPreference()).toBe(false);
+  });
+
+  it("is off by default on a touch-first device", async () => {
+    mockMatchMedia(false, true);
+    expect((await loadStore()).getAnimationPreference()).toBe(false);
+  });
+
+  it("lets an explicit choice override the touch-device default", async () => {
+    mockMatchMedia(false, true);
+    window.localStorage.setItem("cm-animation", "on");
+    expect((await loadStore()).getAnimationPreference()).toBe(true);
   });
 
   it("lets an explicit choice override the reduced-motion default", async () => {
