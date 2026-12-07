@@ -34,6 +34,8 @@ import blog31 from "@/content/insights/blog-31-ai-marketing-agencies.json";
 import blog33 from "@/content/insights/blog-33-ai-franchise.json";
 import blog37 from "@/content/insights/blog-37-ai-education.json";
 import blog36 from "@/content/insights/blog-36-ai-nfp.json";
+import blog35 from "@/content/insights/blog-35-ai-fitness.json";
+import blog56 from "@/content/insights/blog-56-privacy-act.json";
 
 export interface InsightPost {
   slug: string;
@@ -52,7 +54,7 @@ export interface InsightPost {
 }
 
 export const posts: InsightPost[] = (
-  [blog01, blog02, blog03, blog04, blog05, blog06, blog21, blog28, blog25, blog29, blog15, blog13, blog34, blog26, blog19, blog27, blog30, blog24, blog10, blog32, blog31, blog33, blog37, blog36] as InsightPost[]
+  [blog01, blog02, blog03, blog04, blog05, blog06, blog21, blog28, blog25, blog29, blog15, blog13, blog34, blog26, blog19, blog27, blog30, blog24, blog10, blog32, blog31, blog33, blog37, blog36, blog35, blog56] as InsightPost[]
 )
   // External links in post bodies open in a new tab (see lib/external-links).
   .map((p) => ({ ...p, html: withExternalLinkTargets(p.html) }))
