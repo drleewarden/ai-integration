@@ -1,5 +1,5 @@
 // components/Schema.tsx
-// Reusable schema component — import and use in layout.tsx and individual pages
+// Reusable schema component: import and use in layout.tsx and individual pages
 //
 // USAGE:
 //   In app/layout.tsx  → <OrganisationSchema /> + <WebsiteSchema />
@@ -376,7 +376,7 @@ export function CaseStudySchema({
 }
 
 // ── 7. LOCAL SERVICE (use on geo-targeted landing pages, e.g. /ai-consulting-melbourne) ──
-// Distinct from ServiceSchema (site-wide, areaServed: Australia) — this pins
+// Distinct from ServiceSchema (site-wide, areaServed: Australia). This pins
 // areaServed to a specific city so the page can carry its own service-area
 // signal without overriding the generic Service entity used elsewhere.
 interface LocalServiceSchemaProps {
@@ -447,14 +447,9 @@ export function EventSchema() {
     },
     organizer: { '@id': `${BASE_URL}/#organisation` },
     performer: { '@id': `${BASE_URL}/#organisation` },
-    offers: {
-      '@type': 'Offer',
-      price: '35',
-      priceCurrency: 'AUD',
-      availability: 'https://schema.org/InStock',
-      url: `${BASE_URL}/events/workshop-melbourne`,
-      validFrom: '2026-06-01T00:00:00+10:00',
-    },
+    // No offers block while the cohort has run (WORKSHOP_HAS_RUN in the page):
+    // the page no longer sells seats, so the markup must not advertise InStock.
+    // Restore the Offer (price 35, InStock) when the next cohort is dated.
     maximumAttendeeCapacity: 24,
   }
 

@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Image from "next/image";
 import type { Metadata } from "next";
+import { BreadcrumbSchema } from "@/app/components/Schema";
 
 export const metadata: Metadata = {
   title: "About Creative Milk | AI Implementation Partners",
@@ -34,6 +35,10 @@ const principles = [
 export default function About() {
   return (
     <>
+      <BreadcrumbSchema items={[
+        { name: 'Home', url: '/' },
+        { name: 'About', url: '/about' },
+      ]} />
 
         {/* ── Hero ── */}
         <section
@@ -465,7 +470,7 @@ export default function About() {
                     lineHeight: 1.2,
                   }}
                 >
-                  Automate your business — put time back in your pocket.
+                  Automate your business: put time back in your pocket.
                 </h3>
                 <p className="body-copy" style={{ color: "var(--slate-mid)", maxWidth: "48ch" }}>
                   A 2-hour, in-person workshop for Melbourne small business owners. Build one

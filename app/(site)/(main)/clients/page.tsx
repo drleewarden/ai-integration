@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
+import { BreadcrumbSchema } from "@/app/components/Schema";
 import Image from "next/image";
 import Link from "next/link";
 import Clients from "@/app/components/Clients";
@@ -21,6 +22,10 @@ const SECTOR_STATS = [
 export default function ClientsPage() {
   return (
     <>
+      <BreadcrumbSchema items={[
+        { name: 'Home', url: '/' },
+        { name: 'Clients', url: '/clients' },
+      ]} />
         {/* ── Background image zone: hero → client tiles ── */}
         <div style={{ position: "relative", overflow: "hidden" }}>
           {/* Background image */}

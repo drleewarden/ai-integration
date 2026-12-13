@@ -5,9 +5,27 @@ import FAQ from "@/app/components/FAQ";
 import { ServiceSchema } from "@/app/components/Schema";
 
 export const metadata: Metadata = {
-  title: "AI Implementation Services Australia | 3-Phase Model | Creative Milk",
+  title: "AI Implementation Services | 3-Phase Model | Creative Milk",
   description:
-    "Custom AI implementation services for Australian businesses. Discovery Sprint from AUD $5K. Build & Integrate from $30K. Published pricing, change management included. Book a call.",
+    "Custom AI implementation for Australian businesses. Discovery Sprint from AUD $5K, Build & Integrate from $30K. Published pricing. Book a call.",
+  // Defining openGraph replaces the root layout's, so re-declare the
+  // file-convention share images explicitly.
+  openGraph: {
+    title: "AI Implementation Services Australia | Creative Milk",
+    description:
+      "A three-phase model for AI implementation: Discovery Sprint, Build & Integrate, Managed Partnership.",
+    url: "/services",
+    siteName: "Creative Milk",
+    type: "website",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI Implementation Services Australia | Creative Milk",
+    description:
+      "A three-phase model for AI implementation: Discovery Sprint, Build & Integrate, Managed Partnership.",
+    images: ["/twitter-image"],
+  },
 };
 
 export default function Services() {

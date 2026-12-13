@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import { ServiceSchema, BreadcrumbSchema } from "@/app/components/Schema";
 
 export const metadata: Metadata = {
-  title: "What AI Can Do For Your Business | Use Cases & Applications | Creative Milk",
+  title: "What AI Can Do for Your Business | Use Cases | Creative Milk",
   description:
-    "Practical AI applications for Australian businesses - customer support, sales intelligence, operations automation, document processing, and more. Real systems with real outcomes. Creative Milk.",
+    "Practical AI applications for Australian businesses: support triage, sales intelligence, operations automation and document processing. Real systems, real outcomes.",
 };
 
 const useCases = [
