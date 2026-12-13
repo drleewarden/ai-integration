@@ -172,6 +172,25 @@ export default function Hero() {
             </div>
           ))}
         </div>
+        {/* The first three figures are the founders' record from before the
+            company existed (contexts/creative-milk/marketing-context.md);
+            "6-8 weeks to ship" is Creative Milk's own delivery claim. */}
+        <p
+          className="animate-fadeInUp"
+          style={{
+            animationDelay: "0.82s",
+            fontFamily: "var(--font-mono)",
+            fontSize: "0.6rem",
+            letterSpacing: "0.14em",
+            textTransform: "uppercase",
+            color: "rgba(245,240,232,0.42)",
+            margin: "1rem 0 0",
+            padding: "0 1.25rem",
+          }}
+        >
+          Engagements, outcome rate and revenue: Craig&rsquo;s and Darryn&rsquo;s
+          combined record before Creative Milk
+        </p>
       </div>
     </section>
   );

@@ -197,7 +197,7 @@ export default function Clients({
                 className="eyebrow"
                 style={{ marginBottom: "1rem" }}
               >
-                Company Experience
+                Founders&rsquo; experience
               </span>
               <h2
                 id="clients-heading"
@@ -208,7 +208,7 @@ export default function Clients({
                   maxWidth: "14ch",
                 }}
               >
-                Companies we&rsquo;ve <em className="gold">worked with.</em>
+                Where we worked <em className="gold">before Creative Milk.</em>
               </h2>
             </div>
             <p
@@ -220,8 +220,11 @@ export default function Clients({
                 justifySelf: "end",
               }}
             >
-              Experience across enterprise software, government, insurance,
-              energy, health, retail, and design-led technology teams.
+              Craig&rsquo;s and Darryn&rsquo;s own engagements from before
+              Creative Milk existed, across enterprise software, government,
+              insurance, energy, health, retail and design-led technology
+              teams. They are not Creative Milk client projects; we show them
+              because that experience is what you are hiring.
             </p>
           </div>
         )}
