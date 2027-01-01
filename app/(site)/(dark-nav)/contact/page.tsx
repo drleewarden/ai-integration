@@ -103,13 +103,17 @@ export default function Contact() {
       const data = await response.json();
 
       if (response.ok) {
-        // The one countable lead for this form. No PII: an enum and a path.
-        pushEvent(EVENTS.GENERATE_LEAD, {
-          form_id: "contact_page_book_call",
-          service_line: source.serviceLine,
-          source_path: source.sourcePath,
-          budget_band: formData.budget || "not_specified",
-        });
+        // The one countable lead for this form, and only when the enquiry email
+        // was accepted (a dropped submission gets a 200 without an email id).
+        // No PII: an enum and a path.
+        if (data?.data?.id) {
+          pushEvent(EVENTS.GENERATE_LEAD, {
+            form_id: "contact_page_book_call",
+            service_line: source.serviceLine,
+            source_path: source.sourcePath,
+            budget_band: formData.budget || "not_specified",
+          });
+        }
         setSubmitted(true);
       } else {
         setStatus({ type: "error", message: data.error || "Failed to send. Please try again." });
