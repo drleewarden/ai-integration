@@ -15,7 +15,7 @@ const priced = (id: Parameters<typeof pricingPhaseById>[0]) =>
     .replace(/^From /, "from ");
 
 export const metadata: Metadata = {
-  title: "AI Implementation Pricing Australia | Published Rates | Creative Milk",
+  title: "AI Implementation Pricing | Published Rates | Creative Milk",
   description: `Published AI implementation pricing: AI Tools Assessment ${priced(
     "assessment",
   )}, Discovery Sprint ${priced("discovery")}, Build & Integrate ${priced(
@@ -26,6 +26,24 @@ export const metadata: Metadata = {
     "AUD ",
     "",
   )}. No hidden fees.`,
+  // Defining openGraph replaces the root layout's, so re-declare the
+  // file-convention share images explicitly.
+  openGraph: {
+    title: "AI Implementation Pricing Australia | Creative Milk",
+    description:
+      "Published prices for every phase: assessment, Discovery Sprint, Build & Integrate and Managed Partnership.",
+    url: "/pricing",
+    siteName: "Creative Milk",
+    type: "website",
+    images: ["/opengraph-image"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "AI Implementation Pricing Australia | Creative Milk",
+    description:
+      "Published prices for every phase: assessment, Discovery Sprint, Build & Integrate and Managed Partnership.",
+    images: ["/twitter-image"],
+  },
 };
 
 export default function Pricing() {

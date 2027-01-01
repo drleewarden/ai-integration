@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { BreadcrumbSchema } from "@/app/components/Schema";
 
 export const metadata: Metadata = {
-  title: "AI Implementation Case Studies Australia | Real Outcomes | Creative Milk",
+  title: "AI Implementation Case Studies Australia | Creative Milk",
   description:
     "See Creative Milk's AI implementation results. 60% support reduction, +35% conversion, 10× faster insights. Real systems, real numbers. Book a call.",
 };

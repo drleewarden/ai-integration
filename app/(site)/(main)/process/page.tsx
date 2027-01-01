@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
+import { BreadcrumbSchema } from "@/app/components/Schema";
 import {
   failureModes,
   stats,
@@ -15,12 +16,16 @@ const managed = pricingPhaseById("managed");
 export const metadata: Metadata = {
   title: "Our AI Implementation Process | Creative Milk",
   description:
-    "How Creative Milk delivers AI systems in 6-8 weeks: AI Tools Assessment, Discovery Sprint, Build & Integrate, Managed Partnership - with published pricing and a 95% outcome rate.",
+    "How Creative Milk delivers AI systems in 6-8 weeks: Assessment, Discovery Sprint, Build & Integrate, Managed Partnership. Published pricing, 95% outcome rate.",
 };
 
 export default function Process() {
   return (
     <>
+      <BreadcrumbSchema items={[
+        { name: 'Home', url: '/' },
+        { name: 'Process', url: '/process' },
+      ]} />
 
         {/* ── Hero ── */}
         <section
