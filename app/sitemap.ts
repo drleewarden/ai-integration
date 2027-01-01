@@ -47,7 +47,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // registry, so the registry-derived entries below miss them. No
     // lastModified: the real edit dates are not recorded anywhere.
     { url: `${BASE_URL}/insights/blog-07-ai-construction`, changeFrequency: 'yearly', priority: 0.6 },
-    { url: `${BASE_URL}/insights/blog-08-choose-ai-consultant`, changeFrequency: 'yearly', priority: 0.6 },
 
     // ── Conversion / lead gen ────────────────────────────────────
     { url: `${BASE_URL}/ai-readiness`, lastModified: SITE_UPDATED, changeFrequency: 'monthly', priority: 0.8 },
