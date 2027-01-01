@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowRight, Check, MapPin } from "lucide-react";
 import FAQ from "@/app/components/FAQ";
+import { pricingPhaseById } from "@/lib/pricing";
 import { BreadcrumbSchema, LocalServiceSchema } from "@/app/components/Schema";
 
 export const metadata: Metadata = {
@@ -50,6 +51,27 @@ const WORKFLOWS = [
   {
     title: "Approvals and handovers",
     body: "Move work through defined approval steps, notify the next owner, keep an audit trail, and involve a person wherever judgement is required.",
+  },
+];
+
+const FIRST_WORKFLOW_CHECKS = [
+  "It comes around every week, often many times.",
+  "You can describe what goes in and what a finished result looks like.",
+  "You can say what it costs you now, in hours or delays.",
+  "Someone on your team can review the exceptions.",
+];
+
+const discovery = pricingPhaseById("discovery");
+const build = pricingPhaseById("build");
+
+const ENGAGEMENT_STAGES = [
+  {
+    stage: discovery,
+    body: "A process audit, a system design, success metrics, a go or no-go, and a fixed-price build proposal. It stands alone: the plan is yours, with no obligation to proceed with us.",
+  },
+  {
+    stage: build,
+    body: "A production AI system integrated into your workflow, full IP transfer, team training and 30 days of post-launch support. It follows a Discovery Sprint, where the price is fixed.",
   },
 ];
 
@@ -165,6 +187,25 @@ export default function AIAutomationMelbournePage() {
         </div>
       </section>
 
+      <section className="section" style={{ background: "var(--off-white)" }}>
+        <div className="container" style={{ maxWidth: "820px" }}>
+          <h2 className="h-section" style={{ color: "var(--midnight-ink)", fontSize: "clamp(1.75rem, 3.5vw, 2.5rem)", marginBottom: "1.25rem" }}>
+            Who can help a Melbourne business automate its work with AI?
+          </h2>
+          <p className="body-copy" style={{ fontSize: "1.1rem", marginBottom: "1rem" }}>
+            <strong>Creative Milk can.</strong> We are an AI consulting and
+            integration company based in Elwood, Melbourne, run as a partnership
+            between Craig and Darryn. We build AI automation around a specific
+            business problem for solo operators, small businesses and agencies,
+            and measure it by outcomes such as hours recovered.
+          </p>
+          <p className="body-copy">
+            <a href="/contact" style={{ textDecoration: "underline" }}>Tell us which task is costing you the most hours</a>, or
+            read <a href="#workflow-automation" style={{ textDecoration: "underline" }}>how a workflow automation project works</a>.
+          </p>
+        </div>
+      </section>
+
       <section className="section" style={{ background: "var(--warm-cream)" }}>
         <div className="container" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "clamp(2rem, 6vw, 6rem)" }}>
           <div>
@@ -205,6 +246,72 @@ export default function AIAutomationMelbournePage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="workflow-automation" className="section" style={{ background: "var(--warm-cream)", scrollMarginTop: "5rem" }}>
+        <div className="container" style={{ maxWidth: "820px" }}>
+          <p className="eyebrow" style={{ marginBottom: "1.25rem" }}>Business automation</p>
+          <h2 className="h-section" style={{ color: "var(--midnight-ink)", marginBottom: "1.5rem" }}>
+            Business workflow automation services in Melbourne
+          </h2>
+          <p className="body-copy" style={{ fontSize: "1.05rem", marginBottom: "1.25rem" }}>
+            Business workflow automation moves a recurring piece of work from
+            trigger to finished result across the systems you already use,
+            without someone re-keying it or chasing it between steps. Creative
+            Milk designs, builds and integrates it for Melbourne businesses,
+            with AI on the steps that need interpretation and a person on the
+            steps that need judgement.
+          </p>
+          <p className="body-copy">
+            It is for owners, COOs, operations managers and project managers who
+            can name the repetitive job that keeps taking time from their team.
+          </p>
+
+          <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.65rem", fontWeight: 400, color: "var(--midnight-ink)", margin: "2.5rem 0 1rem" }}>
+            Which workflow should you automate first?
+          </h3>
+          <p className="body-copy" style={{ marginBottom: "0.75rem" }}>
+            Pick one that passes all four checks:
+          </p>
+          <ul className="body-copy" style={{ listStyle: "disc", paddingLeft: "1.25rem", marginBottom: "1rem" }}>
+            {FIRST_WORKFLOW_CHECKS.map((check) => (
+              <li key={check} style={{ marginBottom: "0.4rem" }}>{check}</li>
+            ))}
+          </ul>
+          <p className="body-copy">
+            To put a number on the third check, use the{" "}
+            <a href="/opportunity-cost" style={{ textDecoration: "underline" }}>opportunity cost calculator</a>.
+          </p>
+
+          <h3 style={{ fontFamily: "var(--font-display)", fontSize: "1.65rem", fontWeight: 400, color: "var(--midnight-ink)", margin: "2.5rem 0 1rem" }}>
+            What does a workflow automation project cost and include?
+          </h3>
+          <table className="body-copy" style={{ width: "100%", borderCollapse: "collapse", textAlign: "left" }}>
+            <thead>
+              <tr style={{ borderBottom: "1px solid var(--rule-strong)" }}>
+                <th scope="col" style={{ padding: "0.75rem 1rem 0.75rem 0", textAlign: "left", width: "38%" }}>Stage, time and price</th>
+                <th scope="col" style={{ padding: "0.75rem 0", textAlign: "left" }}>What you get</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ENGAGEMENT_STAGES.map(({ stage, body }) => (
+                <tr key={stage.id} style={{ borderBottom: "1px solid var(--rule)", verticalAlign: "top" }}>
+                  <th scope="row" style={{ padding: "1rem 1rem 1rem 0", textAlign: "left", fontWeight: 400 }}>
+                    <strong style={{ display: "block" }}>{stage.name}</strong>
+                    <span style={{ display: "block" }}>{stage.duration}</span>
+                    <span style={{ display: "block" }}>{stage.priceDisplay}</span>
+                  </th>
+                  <td style={{ padding: "1rem 0" }}>{body}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="body-copy" style={{ marginTop: "1.25rem" }}>
+            If the build does not hit its success metrics, we stay involved until
+            it does. Ongoing optimisation and monitoring afterwards is optional.{" "}
+            <a href="/contact" style={{ textDecoration: "underline" }}>Discuss your workflow</a>.
+          </p>
         </div>
       </section>
 
