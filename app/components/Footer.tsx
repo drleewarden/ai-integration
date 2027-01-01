@@ -114,6 +114,8 @@ export default function Footer() {
               ["AI automation", "/ai-automation-melbourne"],
               ["Specialised websites", "/specialised-websites"],
               ["Case studies", "/#work"],
+              ["Insights", "/insights"],
+              ["AI readiness assessment", "/ai-readiness"],
               ["Process", "/#process"],
               ["Pricing", "/pricing"],
               ["Opportunity cost calculator", "/opportunity-cost"],
